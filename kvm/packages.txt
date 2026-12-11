@@ -1,0 +1,38 @@
+# Packages each test machine needs, as installed on 2026-12-11. kvm/lib/machine.sh installs exactly these through
+# cloud-init in every machine, with CRB enabled for that one dnf command. Versions are whatever the machine's repos
+# hold at "up", except the kernel and kernel-devel, which KERNEL in each machine file pins; kvm/rocky-10.2.sh points
+# its repos at the Rocky 10.2 archive, so its versions stay at 10.2.
+#
+# What each package is for:
+#   kernel                 the kernel under test, which backports Linux 6.18's V4L2 file-handle changes
+#   kernel-devel           its headers and build tree, which make builds v4l2loopback.ko against
+#   gcc                    compiling the module
+#   make                   running the kernel build
+#   elfutils-libelf-devel  libelf for the kernel's module tools (objtool, modpost)
+#   rsync                  receiving the working tree from kvm/sync-build-test.sh
+#   v4l-utils              v4l2-ctl, which makes the ioctls that oopsed RHEL 9.9 hosts and streams frames
+
+# machine     package                 version                 repo
+rocky-9.9     kernel                  5.14.0-741.33.1.el9_9   baseos
+rocky-9.9     kernel-devel            5.14.0-741.33.1.el9_9   appstream
+rocky-9.9     gcc                     11.5.0-17.el9_9         appstream
+rocky-9.9     make                    1:4.3-8.el9             baseos
+rocky-9.9     elfutils-libelf-devel   0.195-1.el9.rocky.0.1   appstream
+rocky-9.9     rsync                   3.2.7-4.el9_9           baseos
+rocky-9.9     v4l-utils               1.20.0-6.el9            crb
+
+rocky-10.2    kernel                  6.12.0-211.74.1.el10_2  baseos
+rocky-10.2    kernel-devel            6.12.0-211.74.1.el10_2  appstream
+rocky-10.2    gcc                     14.3.1-4.4.el10         appstream
+rocky-10.2    make                    1:4.4.1-9.el10          baseos
+rocky-10.2    elfutils-libelf-devel   0.194-2.el10.rocky.0.1  appstream
+rocky-10.2    rsync                   3.5.0-3.el10_2          baseos
+rocky-10.2    v4l-utils               1.26.1-5.el10           crb
+
+rocky-10.3    kernel                  6.12.0-264.24.1.el10_3  baseos
+rocky-10.3    kernel-devel            6.12.0-264.24.1.el10_3  appstream
+rocky-10.3    gcc                     14.4.1-5.el10_3         appstream
+rocky-10.3    make                    1:4.4.1-9.el10          baseos
+rocky-10.3    elfutils-libelf-devel   0.195-1.el10.rocky.0.1  appstream
+rocky-10.3    rsync                   3.5.0-4.el10_3          baseos
+rocky-10.3    v4l-utils               1.26.1-5.el10           crb
