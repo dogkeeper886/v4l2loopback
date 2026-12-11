@@ -18,6 +18,6 @@ Compile this repo's working tree in a KVM test machine:
 7. Start the machine with the `kvm-start` skill and run it again on exit 255.
 8. Read make's `error:` lines on exit 2; a path under `~/<repo name>` in the machine is the same path in the repo.
 9. Fix the code in the repo on the host, not in the machine's copy, since the next run replaces that copy.
-10. Add a package the build lacks to the package list in the machine's `kvm/` file when make reports a missing tool or kernel build folder.
+10. Add a package the build lacks to `PACKAGES` in `kvm/lib/machine.sh` and to `kvm/packages.txt` when make reports a missing tool or kernel build folder.
 11. Rebuild the machine with `kvm/<machine>.sh down && kvm/<machine>.sh up` after a package change.
 12. Relay the errors to the user when the fix is unclear.
