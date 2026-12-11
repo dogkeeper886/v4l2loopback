@@ -1,0 +1,12 @@
+# Packages the Rocky 9.9 test VM needs, as installed on 2026-12-11. kvm/rocky-9.9.sh installs exactly these
+# through cloud-init, with CRB enabled for that one dnf command; versions are whatever the repos hold at "up",
+# except the kernel and kernel-devel, which are pinned by KERNEL in kvm/rocky-9.9.sh.
+#
+# package                 version                 repo                      for
+kernel                    5.14.0-741.33.1.el9_9   baseos                    the kernel under test (RHEL 9.9, with the V4L2 file-handle rework)
+kernel-devel              5.14.0-741.33.1.el9_9   appstream                 its headers and build tree, which make builds v4l2loopback.ko against
+gcc                       11.5.0-17.el9_9         appstream                 compiling the module
+make                      1:4.3-8.el9             baseos                    running the kernel build
+elfutils-libelf-devel     0.195-1.el9.rocky.0.1   appstream                 libelf for the kernel's module tools (objtool, modpost)
+rsync                     3.2.7-4.el9_9           baseos                    receiving the working tree from kvm/sync-build-test.sh
+v4l-utils                 1.20.0-6.el9            crb                       v4l2-ctl, which makes the ioctls that oopsed RHEL 9.9 hosts
